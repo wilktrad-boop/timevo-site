@@ -43,6 +43,15 @@ test("nettoyerAnalyse borne les listes", () => {
   assert.equal(n.pointsForts[0].citations.length, 2);
 });
 
+test("nettoyerAnalyse ne garde pas plus de 10 réponses", () => {
+  const quinze = Array.from({ length: 15 }, (_, i) => a(`R${i + 1}`, "Retard."));
+  const n = nettoyerAnalyse(
+    { ...analyse, reponses: quinze.map(x => ({ avisId: x.id, texte: "Merci pour votre retour." })) },
+    { ...entree, avis: quinze, sansReponse: quinze },
+  );
+  assert.equal(n.reponses.length, 10);
+});
+
 test("raccourcir garde des phrases entières sous la limite", () => {
   assert.equal(raccourcir("Merci  beaucoup.\n"), "Merci beaucoup.");
   const long = "Merci pour votre retour sur la pose. ".repeat(12);

@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { CONTACT_HREF } from "../../lib/contact.ts";
 
 const [BASE = "http://localhost:3456", OUT = "."] = process.argv.slice(2);
 const URL = `${BASE}/fr/ressources/repondre-avis-google`;
@@ -79,15 +80,23 @@ try {
   ok("analyse lancée");
 
   await p.waitForSelector("[data-rapport]", { timeout: 60_000 });
-  assert.ok(await p.locator("[data-avis-sans-reponse]").count() > 0, "réponses prêtes affichées");
+  // La simulation a 20 avis sans réponse : le rapport n'en reprend que 10 et le dit.
+  assert.equal(await p.locator("[data-avis-sans-reponse]").count(), 10, "10 réponses prêtes au plus");
+  assert.equal(await p.locator("[data-mention-reponses]").innerText(), "Les 10 plus récents, sur 20 avis restés sans réponse.");
+  await p.locator("[data-rapport]").screenshot({ path: path.join(OUT, "rapport-seul.png") });
   assert.equal(await p.locator("[data-rapport-offre]").count(), 1);
   await p.screenshot({ path: path.join(OUT, "rapport.png"), fullPage: true });
   await verifier375(p, "rapport-375.png", true);
   ok("rapport affiché");
 
   await p.waitForSelector('[data-avis-envoi][data-etat="ok"]', { timeout: 30_000 });
-  await attendreMessage(m => /^To: test@avis\.invalid/m.test(m) && /analyse-avis-google-atelier-cuisines\.pdf/.test(m));
+  const mailPdf = await attendreMessage(m => /^To: test@avis\.invalid/m.test(m) && /analyse-avis-google-atelier-cuisines\.pdf/.test(m));
   ok("PDF reçu par email");
+  // Corps en quoted-printable : on recolle les lignes coupées avant de chercher le lien.
+  const corps = mailPdf.replace(/=\r?\n/g, "");
+  assert.ok(corps.includes(`Demander un diagnostic gratuit : ${CONTACT_HREF}`), "lien de rendez-vous dans le texte du mail");
+  assert.ok(corps.includes(`<a href=3D"${CONTACT_HREF}"`), "lien de rendez-vous dans le HTML du mail");
+  ok("lien de rendez-vous dans le mail");
   await attendreMessage(m => /^To: lead@test\.invalid/m.test(m) && /Atelier Cuisines/.test(m));
   ok("contact transmis à Timevo");
 

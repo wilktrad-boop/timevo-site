@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { Fiche, Rapport as RapportType } from "@/lib/avis/types";
 import { CONTACT_HREF } from "@/lib/contact";
 import { offres } from "@/lib/avis/offres";
+import { mentionReponses } from "@/lib/avis/calculs";
+import { LIBELLE_DIAGNOSTIC } from "@/lib/avis/courriel";
 
 const carte = { background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: 24 } as const;
 const h3 = { fontFamily: "var(--font-sans)", fontSize: 20, fontWeight: 500, letterSpacing: "-0.02em", margin: "0 0 14px", color: "var(--text)" } as const;
@@ -98,7 +100,7 @@ function Offres({ r }: { r: RapportType }) {
         ))}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginTop: 20 }}>
-        <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>Réserver un diagnostic gratuit</a>
+        <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{LIBELLE_DIAGNOSTIC}</a>
         <span style={petit}>30 minutes, sans engagement.</span>
       </div>
     </div>
@@ -108,6 +110,7 @@ function Offres({ r }: { r: RapportType }) {
 export default function Rapport({ rapport: r }: { rapport: RapportType }) {
   const a = r.analyse;
   const reponses = new Map(a?.reponses.map(x => [x.avisId, x.texte]) ?? []);
+  const mention = mentionReponses(r);
   const chiffres = [
     { l: "Note Google", v: r.fiche.note === null ? "sans note" : `${virgule(r.fiche.note)} / 5` },
     { l: "Avis analysés", v: `${r.nbAvisAnalyses}${r.tronque ? " (les plus récents)" : ""}` },
@@ -205,7 +208,8 @@ export default function Rapport({ rapport: r }: { rapport: RapportType }) {
 
           {r.sansReponse.length > 0 && (
             <div style={carte}>
-              <h3 style={h3}>Vos avis sans réponse, avec une réponse prête</h3>
+              <h3 style={{ ...h3, marginBottom: mention ? 4 : 14 }}>Vos avis sans réponse, avec une réponse prête</h3>
+              {mention && <p data-mention-reponses style={{ ...petit, margin: "0 0 14px" }}>{mention}</p>}
               <div style={{ display: "grid", gap: 14 }}>
                 {r.sansReponse.map(av => (
                   <div key={av.id} data-avis-sans-reponse style={{ background: "var(--card-soft)", borderRadius: 14, padding: 16 }}>

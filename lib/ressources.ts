@@ -107,7 +107,7 @@ export const AVIS = {
   eyebrow: "RESSOURCE GRATUITE · AVIS GOOGLE",
   h1: "Répondre à un avis Google.",
   subtitle:
-    "Trouvez votre fiche : voyez votre note face à vos concurrents, puis recevez l'analyse complète de vos avis, avec une réponse prête pour chacun de ceux restés sans réponse.",
+    "Trouvez votre fiche : voyez votre note face à vos concurrents, puis recevez l'analyse complète de vos avis, avec une réponse prête pour vos dix derniers avis restés sans réponse.",
   guideH2: "Comment répondre à un avis Google.",
   guide: [
     { titre: "Répondre à tous les avis", texte: "Les clients qui hésitent lisent vos réponses autant que les avis. Une fiche où chaque avis a sa réponse montre une entreprise présente. Répondez aussi aux avis positifs, en deux phrases." },

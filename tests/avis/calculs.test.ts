@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   dateDfs, tauxReponse, delaiMoyenJours, noteParTrimestre, avisSansReponse,
-  choisirConcurrents, verifierCitations, construireRapport, ficheValide, AVIS_MAX,
+  choisirConcurrents, verifierCitations, construireRapport, ficheValide, mentionReponses, AVIS_MAX, REPONSES_MAX,
 } from "../../lib/avis/calculs.ts";
 import type { Avis, Fiche } from "../../lib/avis/types.ts";
 
@@ -56,6 +56,37 @@ test("avisSansReponse garde les plus récents, au maximum demandé", () => {
   ];
   assert.deepEqual(avisSansReponse(a).map(x => x.id), ["recent", "vieux", "sansdate"]);
   assert.deepEqual(avisSansReponse(a, 1).map(x => x.id), ["recent"]);
+});
+
+// 15 avis sans réponse, S01 le plus ancien, S15 le plus récent, plus un avis déjà répondu.
+const quinzeSansReponse = (): Avis[] => [
+  ...Array.from({ length: 15 }, (_, k) => avis({ id: `S${String(k + 1).padStart(2, "0")}`, date: `2026-10-${String(k + 1).padStart(2, "0")}T00:00:00.000Z` })),
+  avis({ id: "repondu", date: "2026-11-01T00:00:00.000Z", reponse: "Merci" }),
+];
+
+test("au plus 10 réponses proposées : les avis sans réponse les plus récents", () => {
+  assert.equal(REPONSES_MAX, 10);
+  assert.deepEqual(avisSansReponse(quinzeSansReponse()).map(x => x.id),
+    ["S15", "S14", "S13", "S12", "S11", "S10", "S09", "S08", "S07", "S06"]);
+});
+
+test("construireRapport ne garde que 10 avis à répondre, mais compte tous les avis sans réponse", () => {
+  const r = construireRapport({
+    fiche: fiche({ placeId: "moi" }), concurrents: [], avis: quinzeSansReponse(), total: 16, analyse: null,
+    maintenant: new Date("2026-11-22T00:00:00.000Z"),
+  });
+  assert.equal(r.sansReponse.length, 10);
+  assert.equal(r.indicateurs.sansReponseTotal, 15);
+  assert.equal(mentionReponses(r), "Les 10 plus récents, sur 15 avis restés sans réponse.");
+});
+
+test("mentionReponses ne dit rien quand tous les avis sans réponse ont la leur", () => {
+  const r = construireRapport({
+    fiche: fiche({ placeId: "moi" }), concurrents: [], avis: quinzeSansReponse().slice(10), total: 6, analyse: null,
+    maintenant: new Date("2026-11-22T00:00:00.000Z"),
+  });
+  assert.equal(r.sansReponse.length, 5);
+  assert.equal(mentionReponses(r), null);
 });
 
 test("choisirConcurrents : même catégorie, sans la fiche choisie, les plus suivis d'abord", () => {

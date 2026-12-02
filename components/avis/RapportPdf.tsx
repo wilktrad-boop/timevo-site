@@ -4,10 +4,13 @@
  * violet très sombre du site, pages de lecture claires dérivées de la même teinte
  * (accent assombri à #1f5bc7 pour tenir l'AA). Inter partout. Textes passés par pourPdf.
  */
-import { Document, Page, View, Text, Image, Font, StyleSheet, Svg, Defs, LinearGradient, Stop, Rect, pdf } from "@react-pdf/renderer";
+import { Document, Page, View, Text, Image, Link, Font, StyleSheet, Svg, Defs, LinearGradient, Stop, Rect, pdf } from "@react-pdf/renderer";
 import { pourPdf } from "@/lib/livret/livret";
 import type { Rapport } from "@/lib/avis/types";
 import { offres } from "@/lib/avis/offres";
+import { mentionReponses } from "@/lib/avis/calculs";
+import { LIBELLE_DIAGNOSTIC, urlAffichee } from "@/lib/avis/courriel";
+import { CONTACT_HREF } from "@/lib/contact";
 import { CONSEIL_SANS_AVIS, ETOILES, phraseObjectif } from "./Rapport";
 
 Font.register({
@@ -71,6 +74,7 @@ function Document_({ r }: { r: Rapport }) {
   const lignes = [{ f: r.fiche, moi: true }, ...r.concurrents.map(f => ({ f, moi: false }))];
   const i = r.indicateurs;
   const objectif = phraseObjectif(r);
+  const mention = mentionReponses(r);
   const max = Math.max(1, ...i.repartition);
   const date = new Date(r.genereLe).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
@@ -119,7 +123,7 @@ function Document_({ r }: { r: Rapport }) {
             {[
               ["Sur 12 mois", `${i.douzeMois} avis`, `${v(i.parMois)} par mois`],
               ["3 étoiles ou moins", `${i.negatifs.douzeMois} avis`, `dont ${i.negatifs.sansReponse} sans réponse`],
-              ["Sans réponse", `${i.sansReponseTotal} avis`, i.sansReponseTotal > 0 ? "réponses prêtes en page 2" : "toutes ont une réponse"],
+              ["Sans réponse", `${i.sansReponseTotal} avis`, i.sansReponseTotal === 0 ? "toutes ont une réponse" : mention ? `${r.sansReponse.length} réponses prêtes en page 2` : "réponses prêtes en page 2"],
             ].map(([l, x, sous], n) => (
               <View key={l} style={[s.tuile, { borderWidth: 0.6, borderColor: BORDER, marginRight: n === 2 ? 0 : 8 }]}>
                 <Text style={[s.tuileL, { color: DIM }]}>{t(l)}</Text>
@@ -197,7 +201,8 @@ function Document_({ r }: { r: Rapport }) {
 
             {r.sansReponse.length > 0 && (
               <View>
-                <Text style={s.h2} minPresenceAhead={90}>Vos avis sans réponse, avec une réponse prête</Text>
+                <Text style={[s.h2, mention ? { marginBottom: 3 } : {}]} minPresenceAhead={90}>Vos avis sans réponse, avec une réponse prête</Text>
+                {mention ? <Text style={{ fontSize: 9, color: GRIS, marginBottom: 10 }}>{t(mention)}</Text> : null}
                 {r.sansReponse.map(a => (
                   <View key={a.id} wrap={false} style={{ backgroundColor: "#ffffff", borderRadius: 6, padding: 10, marginBottom: 7, borderLeftWidth: 3, borderLeftColor: a.note <= 3 ? ROUGE : BLEU }}>
                     <Text style={{ fontSize: 8.5, color: GRIS }}>{a.note} / 5{a.date ? ` · ${new Date(a.date).toLocaleDateString("fr-FR")}` : ""}</Text>
@@ -238,7 +243,13 @@ function Document_({ r }: { r: Rapport }) {
         ))}
         <View wrap={false} style={{ marginTop: 22, padding: 16, borderRadius: 8, backgroundColor: TEXT }}>
           <Text style={{ color: BG, fontSize: 14, fontWeight: 700 }}>Diagnostic gratuit de 30 minutes</Text>
-          <Text style={{ color: "#3c3355", marginTop: 4 }}>On regarde ensemble par quoi commencer. calendly.com/hello-timevo/diagnostic-offert · hello@timevo.io</Text>
+          <Text style={{ color: "#3c3355", marginTop: 4 }}>On regarde ensemble par quoi commencer, sans engagement.</Text>
+          {/* Lien de rendez-vous du site : un bouton cliquable, et l'adresse en clair pour la version imprimée. */}
+          <View style={{ flexDirection: "row", alignItems: "center", marginTop: 12 }}>
+            <Link src={CONTACT_HREF} style={{ backgroundColor: BG, color: TEXT, fontSize: 10.5, fontWeight: 600, textDecoration: "none", paddingVertical: 8, paddingHorizontal: 14, borderRadius: 16 }}>{LIBELLE_DIAGNOSTIC}</Link>
+            <Link src={CONTACT_HREF} style={{ color: BLEU, fontSize: 9.5, marginLeft: 12 }}>{urlAffichee(CONTACT_HREF)}</Link>
+          </View>
+          <Text style={{ color: "#3c3355", marginTop: 10, fontSize: 9 }}>Ou par email : hello@timevo.io</Text>
         </View>
         <Pied sombre nom={r.fiche.nom} />
       </Page>

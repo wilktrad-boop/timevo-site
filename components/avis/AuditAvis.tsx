@@ -263,7 +263,7 @@ export default function AuditAvis() {
           </h2>
           <Comparaison fiche={fiche} concurrents={concurrents} />
           <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, lineHeight: 1.55, color: "var(--dim)", margin: 0 }}>
-            L&apos;analyse complète lit tous vos avis : ce que vos clients apprécient et vous reprochent, votre taux de réponse, et une réponse prête pour chaque avis resté sans réponse. Vous la recevez aussi en PDF.
+            L&apos;analyse complète lit tous vos avis : ce que vos clients apprécient et vous reprochent, votre taux de réponse, et une réponse prête pour vos dix derniers avis restés sans réponse. Vous la recevez aussi en PDF.
           </p>
           {erreurBloc}
           <button type="button" data-action="analyser" disabled={occupe} onClick={() => (acces ? lancer(acces) : setEtape("email"))} style={{ ...bouton, opacity: occupe ? 0.7 : 1 }}>

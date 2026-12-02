@@ -5,7 +5,8 @@
 import type { Analyse, Avis, Fiche, Indicateurs, Rapport, Theme, Trimestre } from "./types.ts";
 
 export const AVIS_MAX = 200;
-export const REPONSES_MAX = 20;
+/** Nombre maximal d'avis sans réponse pour lesquels le rapport propose une réponse rédigée. */
+export const REPONSES_MAX = 10;
 const JOUR_MS = 86_400_000;
 
 const arrondi1 = (x: number) => Math.round(x * 10) / 10;
@@ -59,6 +60,13 @@ export function noteParTrimestre(avis: Avis[], maintenant = new Date()): Trimest
 /** Avis sans réponse, les plus récents d'abord (les avis sans date en dernier). */
 export function avisSansReponse(avis: Avis[], max = REPONSES_MAX): Avis[] {
   return avis.filter(a => !a.reponse).sort((x, y) => temps(y.date) - temps(x.date)).slice(0, max);
+}
+
+/** Précise que les réponses ne couvrent que les plus récents, quand d'autres avis restent sans réponse. */
+export function mentionReponses(r: Pick<Rapport, "sansReponse" | "indicateurs">): string | null {
+  const n = r.sansReponse.length;
+  const total = r.indicateurs.sansReponseTotal;
+  return n > 0 && total > n ? `Les ${n} plus récents, sur ${total} avis restés sans réponse.` : null;
 }
 
 /** Jusqu'à n concurrents : même catégorie, au moins un avis, les plus suivis d'abord. */
