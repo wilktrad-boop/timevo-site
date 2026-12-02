@@ -5,8 +5,9 @@ import NavDkdp from "@/components/NavDkdp";
 import FooterDkdp from "@/components/FooterDkdp";
 import Breadcrumb from "@/components/Breadcrumb";
 import Generateur from "@/components/livret/Generateur";
-import { Arrow, PillGhost } from "@/components/primitives";
+import { Arrow, PillGhost, PillPrimary } from "@/components/primitives";
 import { GENERATEUR, LIVRET_PATH } from "@/lib/ressources";
+import { CONTACT_HREF, LIBELLE_DIAGNOSTIC } from "@/lib/contact";
 
 const BASE = "https://www.timevo.io";
 const PAGE_URL = `${BASE}${LIVRET_PATH}/creer`;
@@ -58,7 +59,10 @@ export default async function CreerLivretPage({ params }: { params: Promise<{ lo
         <section style={{ padding: "72px 28px", borderTop: "1px solid var(--border)" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
             <p style={{ fontFamily: "var(--font-sans)", fontSize: 17, lineHeight: 1.5, color: "var(--dim)", margin: 0, maxWidth: 640 }}>{GENERATEUR.bridge}</p>
-            <PillGhost href="/fr/automatisation-pour/conciergerie" large>{GENERATEUR.bridgeCta} <Arrow size={14} /></PillGhost>
+            <div data-pont-actions style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+              <PillPrimary href={CONTACT_HREF} large>{LIBELLE_DIAGNOSTIC} <Arrow size={14} /></PillPrimary>
+              <PillGhost href="/fr/automatisation-pour/conciergerie" large>{GENERATEUR.bridgeCta}</PillGhost>
+            </div>
           </div>
         </section>
       </main>

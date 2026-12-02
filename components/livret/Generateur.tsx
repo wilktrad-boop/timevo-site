@@ -21,7 +21,7 @@ function lireAcces(): Acces | null {
   }
 }
 import { Arrow } from "../primitives";
-import { CONTACT_HREF } from "@/lib/contact";
+import { CONTACT_HREF, LIBELLE_DIAGNOSTIC } from "@/lib/contact";
 
 const LOGO_MAX = 1024 * 1024;
 /** Photo brute acceptée avant réduction (une photo de téléphone pèse 3 à 8 Mo). */
@@ -317,9 +317,10 @@ export default function Generateur() {
               <p style={{ fontFamily: "var(--font-sans)", fontSize: 15, lineHeight: 1.5, color: "var(--text)", margin: "0 0 14px" }}>
                 Ce livret, chez les conciergeries qu&apos;on accompagne, devient un guide voyageur digital avec un assistant qui répond aux voyageurs. On en parle en 30 minutes ?
               </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
+              {/* Le rendez-vous est l'action principale ; même bouton que dans le rapport de l'analyse d'avis. */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 18px", alignItems: "center" }}>
+                <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{LIBELLE_DIAGNOSTIC}</a>
                 <a href="/fr/automatisation-pour/conciergerie" style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, color: "var(--accent-soft)" }}>Voir l&apos;offre conciergerie</a>
-                <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, color: "var(--accent-soft)" }}>Réserver un diagnostic gratuit</a>
               </div>
             </div>
           </>

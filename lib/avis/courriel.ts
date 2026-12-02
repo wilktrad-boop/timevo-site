@@ -1,21 +1,18 @@
 /**
  * Mail qui accompagne le PDF du rapport : texte et HTML, avec le lien de rendez-vous du site.
- * Texte pur, testé dans tests/avis/courriel.test.ts.
+ * Texte pur, testé dans tests/avis/courriel.test.ts. Le gabarit et le lien de rendez-vous
+ * sont ceux de lib/courriel.ts, partagés avec le mail du livret d'accueil.
  */
-import { CONTACT_HREF } from "../contact.ts";
 import { REPONSES_MAX } from "./calculs.ts";
+import { RENDEZ_VOUS, P, LIEN, corpsHtml, urlAffichee } from "../courriel.ts";
 
-/** Libellé du lien de rendez-vous (mail et PDF), celui du bouton principal du site. */
-export const LIBELLE_DIAGNOSTIC = "Demander un diagnostic gratuit";
-
-/** URL telle qu'on l'affiche : sans protocole ni « www. », lisible une fois imprimée. */
-export const urlAffichee = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+/** Libellé du lien de rendez-vous (mail et PDF) et URL affichée : définis une fois pour tout le site. */
+export { LIBELLE_DIAGNOSTIC } from "../contact.ts";
+export { urlAffichee };
 
 export function courrielRapport(outilUrl: string): { subject: string; text: string; html: string } {
   const intro = `Voici l'analyse de vos avis Google, en pièce jointe, avec une réponse déjà rédigée pour vos derniers avis restés sans réponse (${REPONSES_MAX} au maximum).`;
   const suite = "Pour voir par quoi commencer, on en parle 30 minutes, sans engagement.";
-  const p = 'style="margin:0 0 16px"';
-  const lien = 'style="color:#1f5bc7"';
   return {
     subject: "L'analyse de vos avis Google",
     text: [
@@ -24,22 +21,18 @@ export function courrielRapport(outilUrl: string): { subject: string; text: stri
       intro,
       "",
       suite,
-      `${LIBELLE_DIAGNOSTIC} : ${CONTACT_HREF}`,
+      RENDEZ_VOUS.text,
       "",
       `Vous pouvez relancer une analyse sur ${outilUrl}.`,
       "",
       "L'équipe Timevo",
     ].join("\n"),
-    html: [
-      '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1b1625;max-width:560px">',
-      `<p ${p}>Bonjour,</p>`,
-      `<p ${p}>${intro}</p>`,
-      `<p ${p}>${suite}</p>`,
-      `<p style="margin:0 0 8px"><a href="${CONTACT_HREF}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#1f5bc7;color:#ffffff;font-weight:bold;text-decoration:none">${LIBELLE_DIAGNOSTIC}</a></p>`,
-      `<p style="margin:0 0 16px;font-size:13px;color:#5f5873">Ou par ce lien : <a href="${CONTACT_HREF}" ${lien}>${urlAffichee(CONTACT_HREF)}</a></p>`,
-      `<p ${p}>Vous pouvez relancer une analyse sur <a href="${outilUrl}" ${lien}>${urlAffichee(outilUrl)}</a>.</p>`,
-      "<p style=\"margin:0\">L'équipe Timevo</p>",
-      "</div>",
-    ].join("\n"),
+    html: corpsHtml([
+      `<p ${P}>Bonjour,</p>`,
+      `<p ${P}>${intro}</p>`,
+      `<p ${P}>${suite}</p>`,
+      ...RENDEZ_VOUS.html,
+      `<p ${P}>Vous pouvez relancer une analyse sur <a href="${outilUrl}" ${LIEN}>${urlAffichee(outilUrl)}</a>.</p>`,
+    ]),
   };
 }
