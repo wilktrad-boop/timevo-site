@@ -5,6 +5,7 @@ import type { Fiche, Rapport as RapportType } from "@/lib/avis/types";
 import { CONTACT_HREF } from "@/lib/contact";
 import { offres } from "@/lib/avis/offres";
 import { mentionReponses } from "@/lib/avis/calculs";
+import { LIBELLE_DIAGNOSTIC } from "@/lib/avis/courriel";
 
 const carte = { background: "var(--card)", border: "1px solid var(--border)", borderRadius: 20, padding: 24 } as const;
 const h3 = { fontFamily: "var(--font-sans)", fontSize: 20, fontWeight: 500, letterSpacing: "-0.02em", margin: "0 0 14px", color: "var(--text)" } as const;
@@ -99,7 +100,7 @@ function Offres({ r }: { r: RapportType }) {
         ))}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginTop: 20 }}>
-        <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>Réserver un diagnostic gratuit</a>
+        <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{LIBELLE_DIAGNOSTIC}</a>
         <span style={petit}>30 minutes, sans engagement.</span>
       </div>
     </div>
