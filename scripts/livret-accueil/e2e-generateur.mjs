@@ -11,6 +11,7 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { CONTACT_HREF, LIBELLE_DIAGNOSTIC } from "../../lib/contact.ts";
 
 const [BASE = "http://localhost:3456", OUT = "."] = process.argv.slice(2);
 const URL = `${BASE}/fr/ressources/livret-accueil-airbnb/creer`;
@@ -123,11 +124,26 @@ try {
       .find(m => /Subject: Votre livret d'accueil/.test(m) && /filename="?livret-accueil-chalet-des-pins\.pdf/.test(m));
     assert.ok(pj && /^To: test@livret.invalid/m.test(pj), "PDF non reçu à l'adresse vérifiée");
     console.log("ok   PDF envoyé en pièce jointe à l'adresse vérifiée");
+    // Corps en quoted-printable : on recolle les lignes coupées avant de chercher le lien.
+    const corps = pj.replace(/=\r?\n/g, "");
+    assert.ok(corps.includes(`${LIBELLE_DIAGNOSTIC} : ${CONTACT_HREF}`), "lien de rendez-vous absent du texte du mail");
+    assert.ok(corps.includes(`<a href=3D"${CONTACT_HREF}"`), "lien de rendez-vous absent du HTML du mail");
+    // Le mail du code reste court : pas de lien de rendez-vous.
+    const codes = fs.readdirSync(boite).filter(f => f.endsWith(".eml")).map(f => fs.readFileSync(path.join(boite, f), "latin1"))
+      .filter(m => /Subject: Votre code : \d{6}/.test(m));
+    assert.ok(codes.length > 0 && codes.every(m => !m.includes("calendly")), "le mail du code ne doit pas porter le lien de rendez-vous");
+    console.log("ok   lien de rendez-vous dans le mail du livret, pas dans celui du code");
   }
   const encart = p.locator('.livret-gen [data-apres-telechargement]');
   await encart.waitFor({ state: "visible" });
   assert.equal(await encart.locator('a[href="/fr/automatisation-pour/conciergerie"]').count(), 1, "lien conciergerie absent");
-  assert.equal(await encart.locator('a[target="_blank"]').count(), 1, "lien diagnostic absent");
+  const rdv = encart.locator(`a[href="${CONTACT_HREF}"][target="_blank"]`);
+  assert.equal(await rdv.count(), 1, "lien diagnostic absent");
+  assert.equal((await rdv.innerText()).trim(), LIBELLE_DIAGNOSTIC);
+  // Bande du bas : le rendez-vous à côté de l'offre conciergerie.
+  const pont = p.locator("[data-pont-actions]");
+  assert.equal((await pont.locator(`a[href="${CONTACT_HREF}"]`).innerText()).trim(), LIBELLE_DIAGNOSTIC);
+  assert.equal(await pont.locator('a[href="/fr/automatisation-pour/conciergerie"]').count(), 1, "lien conciergerie absent de la bande");
   assert.ok(await p.locator('.livret-gen.rr-block').count() === 1, "rr-block absent");
   await encart.screenshot({ path: path.join(OUT, "encart-apres-telechargement.png") });
   console.log("ok   encart après téléchargement");

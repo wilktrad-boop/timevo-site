@@ -6,6 +6,13 @@
 export const CONTACT_HREF = "https://calendly.com/hello-timevo/diagnostic-offert";
 
 /**
+ * Libellé du lien de rendez-vous hors des pages traduites (mails, PDF, outils des
+ * ressources, en français uniquement) : celui du bouton principal du site
+ * (`hero.cta_primary` dans messages/fr.json). « Diagnostic », jamais « audit ».
+ */
+export const LIBELLE_DIAGNOSTIC = "Demander un diagnostic gratuit";
+
+/**
  * URL d'intégration de l'agenda, aux couleurs du site.
  *
  * `embed_domain` n'est pas décoratif : sans lui, Calendly sert une page vide

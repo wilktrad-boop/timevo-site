@@ -28,7 +28,7 @@ const UPDATED = {
   cities: "2026-11-21",       // « Agence IA », bouton « diagnostic gratuit »
   demos: "2026-11-21",        // bouton « diagnostic gratuit » au lieu d'« audit »
   facturation: "2026-08-28",  // retrait du prix affiché sur la page facturation électronique
-  ressources: "2026-11-25",   // analyse d'avis Google ajoutée
+  ressources: "2026-12-02",   // générateur de livret : bouton « diagnostic gratuit » sur la page
   research: "2026-11-22",     // création de la page sociétés d'études (fr + en)
 } as const;
 

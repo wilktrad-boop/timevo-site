@@ -3,6 +3,7 @@
 import { LOGEMENTS_OPTIONS, LIVRET_PATH } from "@/lib/ressources";
 import { boiteEnvoi, clean, EMAIL_RE } from "@/lib/mail";
 import { creerCode, jetonCode, verifierCode, jetonAcces, verifierAcces } from "@/lib/livret/jeton";
+import { courrielLivret } from "@/lib/livret/courriel";
 
 /**
  * Accès au générateur de livret : email, code reçu par email, puis PDF envoyé
@@ -125,16 +126,8 @@ export async function envoyerPdf(formData: FormData): Promise<{ ok: boolean }> {
     await c.boite.transport.sendMail({
       from: `"Timevo" <${c.boite.user}>`,
       to: email,
-      subject: "Votre livret d'accueil",
-      text: [
-        "Bonjour,",
-        "",
-        "Voici votre livret d'accueil, en pièce jointe.",
-        "",
-        `Pour le modifier, revenez sur ${OUTIL_URL} depuis le même navigateur : votre brouillon y est enregistré.`,
-        "",
-        "L'équipe Timevo",
-      ].join("\n"),
+      // Sujet, texte et HTML, avec le lien de rendez-vous (lib/contact.ts).
+      ...courrielLivret(OUTIL_URL),
       attachments: [{ filename: nom, content: contenu, contentType: "application/pdf" }],
     });
     return { ok: true };
