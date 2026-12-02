@@ -9,6 +9,7 @@ import type { Fiche, Rapport } from "@/lib/avis/types";
 import { creerCode, jetonCode, verifierCode, jetonAcces, verifierAcces } from "@/lib/livret/jeton";
 import { EMAIL_RE, clean } from "@/lib/mail";
 import { AVIS_PATH } from "@/lib/ressources";
+import { courrielRapport } from "@/lib/avis/courriel";
 
 /**
  * Analyse d'avis Google : recherche et aperçu gratuits (limités par IP), puis email vérifié
@@ -191,7 +192,7 @@ async function prevenirTimevo(c: ConfigAvis, auditId: string, email: string, r: 
         `Catégorie : ${r.fiche.categorie || "(inconnue)"}`,
         `Note : ${r.fiche.note ?? "?"} / 5, ${r.fiche.nbAvis} avis`,
         `Taux de réponse : ${r.tauxReponse === null ? "sans objet" : `${r.tauxReponse} %`}`,
-        `Avis sans réponse (récents) : ${r.sansReponse.length}`,
+        `Avis sans réponse : ${r.indicateurs.sansReponseTotal}`,
         `Date : ${when}`,
         "Consentement au recontact : oui",
         "",
@@ -281,16 +282,8 @@ export async function envoyerRapportPdf(formData: FormData): Promise<{ ok: boole
     await c.boite.transport.sendMail({
       from: `"Timevo" <${c.boite.user}>`,
       to: email,
-      subject: "L'analyse de vos avis Google",
-      text: [
-        "Bonjour,",
-        "",
-        "Voici l'analyse de vos avis Google, en pièce jointe, avec les réponses déjà rédigées pour vos avis restés sans réponse.",
-        "",
-        `Vous pouvez relancer une analyse sur ${OUTIL_URL}.`,
-        "",
-        "L'équipe Timevo",
-      ].join("\n"),
+      // Sujet, texte et HTML, avec le lien de rendez-vous (lib/contact.ts).
+      ...courrielRapport(OUTIL_URL),
       attachments: [{ filename: nom, content: contenu, contentType: "application/pdf" }],
     });
     return { ok: true };

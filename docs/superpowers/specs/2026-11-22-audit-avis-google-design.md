@@ -65,7 +65,8 @@ Calculé **sans IA** (aucun chiffre inventé) :
 Produit **par l'IA**, en une seule requête à réponse structurée :
 - 3 à 5 **points forts** et 3 à 5 **reproches** récurrents, chacun avec 1 ou 2 citations
   exactes tirées des avis ;
-- une **réponse rédigée** pour chaque avis sans réponse, les 20 plus récents au maximum,
+- une **réponse rédigée** pour chaque avis sans réponse, les 10 plus récents au maximum (20 jusqu'au
+  02/12/2026 ; `REPONSES_MAX` dans `lib/avis/calculs.ts`),
   dans la langue de l'avis, signée avec le nom de l'entreprise ;
 - **3 recommandations** concrètes, adaptées au métier.
 
