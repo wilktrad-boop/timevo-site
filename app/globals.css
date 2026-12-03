@@ -582,3 +582,40 @@ details[open] > .demo-summary::before {
     padding: 16px !important;
   }
 }
+
+/* ── Calculateur de commissions (/fr/ressources/commission-airbnb-booking) ── */
+.com-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.com-champs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.com-range {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.com-envoi {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .com-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .com-champs,
+  .com-envoi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .com-cadre {
+    padding: 20px !important;
+  }
+}
