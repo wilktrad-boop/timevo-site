@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { SECTOR_SLUGS } from "@/lib/sectors";
 import { CITY_SLUGS } from "@/lib/cities";
 import { DEMO_SLUGS } from "@/lib/demoDashboards";
-import { AVIS_PATH, LIVRET_PATH } from "@/lib/ressources";
+import { AVIS_PATH, COMMISSIONS_PATH, LIVRET_PATH } from "@/lib/ressources";
 import { RESEARCH_PATH } from "@/lib/links";
 
 const BASE = "https://www.timevo.io";
@@ -28,7 +28,7 @@ const UPDATED = {
   cities: "2026-11-21",       // « Agence IA », bouton « diagnostic gratuit »
   demos: "2026-11-21",        // bouton « diagnostic gratuit » au lieu d'« audit »
   facturation: "2026-08-28",  // retrait du prix affiché sur la page facturation électronique
-  ressources: "2026-12-02",   // générateur de livret : bouton « diagnostic gratuit » sur la page
+  ressources: "2026-12-03",   // ajout du calculateur de commissions Airbnb / Booking
   research: "2026-11-22",     // création de la page sociétés d'études (fr + en)
 } as const;
 
@@ -134,6 +134,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}${AVIS_PATH}`,
+      lastModified: UPDATED.ressources,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${BASE}${COMMISSIONS_PATH}`,
       lastModified: UPDATED.ressources,
       changeFrequency: "monthly",
       priority: 0.7,
