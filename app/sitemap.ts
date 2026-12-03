@@ -21,7 +21,7 @@ const SERVICE_SLUGS = ["automatisation", "agents-ia", "formation", "sites-web", 
  * quand on touche au code.
  */
 const UPDATED = {
-  home: "2026-07-23",         // ajout de la section démos
+  home: "2026-12-03",         // bouton « Réserver votre diagnostic » (hero, contact, nav)
   services: "2026-11-21",     // titre de /solutions raccourci, bouton « diagnostic gratuit »
   realisations: "2026-11-21", // ajout de Yannick Hulin (site + Instagram)
   sectors: "2026-11-21",      // page conciergerie, titres raccourcis, bouton « diagnostic gratuit »

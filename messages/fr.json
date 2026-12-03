@@ -15,7 +15,8 @@
     "realisations": "Réalisations",
     "demos": "Démos",
     "contact": "Contact",
-    "cta": "Diagnostic gratuit"
+    "cta": "Réserver votre diagnostic",
+    "cta_short": "Réserver"
   },
   "hero": {
     "eyebrow": "Agence IA · Thonon-les-Bains",
@@ -23,7 +24,7 @@
     "h1_line2": "On la fait vivre",
     "h1_accent": "avec vous.",
     "subtitle": "Automatisations, agents IA, contenu : on prend en charge tout ce qui touche à l'IA dans votre entreprise. Et on reste après, pour la faire évoluer avec votre activité.",
-    "cta_primary": "Demander un diagnostic gratuit",
+    "cta_primary": "Réserver votre diagnostic",
     "cta_secondary": "Voir ce qu'on met en place",
     "card": {
       "rows": [
@@ -304,7 +305,7 @@
     "label": "Commencer",
     "h2": "Votre premier système peut tourner avant la fin du mois.",
     "subtitle": "Un échange pour dérouler votre activité, repérer ce qui se délègue en premier, et repartir avec la priorité à traiter.",
-    "cta": "Demander mon diagnostic",
+    "cta": "Réserver votre diagnostic",
     "reassurance": "Gratuit • Sans engagement • Réponse sous 24h",
     "agenda_intro": "Ou réservez directement votre créneau.",
     "agenda_load": "Afficher l'agenda",

@@ -392,6 +392,15 @@ details[open] > .demo-summary::before {
 .nav-hamburger { display: none; }
 .nav-mobile    { display: none; }
 
+/* Le libellé complet du bouton de la nav ne tient pas sous 480 px (logo,
+   langue et menu à côté), ni entre 901 et 1080 px où les liens de la nav sont
+   encore affichés et passent sur deux lignes : la version courte prend le relais. */
+.nav-cta-short { display: none; }
+@media (max-width: 480px), (min-width: 901px) and (max-width: 1080px) {
+  .nav-cta-long  { display: none; }
+  .nav-cta-short { display: inline; }
+}
+
 /* Mobile menu: only show when open class is present (nav hamburger is ≤900px) */
 @media (max-width: 900px) {
   .nav-mobile.open { display: flex !important; }

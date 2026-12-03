@@ -15,7 +15,8 @@
     "realisations": "Case studies",
     "demos": "Demos",
     "contact": "Contact",
-    "cta": "Free diagnostic"
+    "cta": "Book your diagnostic",
+    "cta_short": "Book"
   },
   "hero": {
     "eyebrow": "AI agency · Thonon-les-Bains, France",
@@ -23,7 +24,7 @@
     "h1_line2": "We keep it running",
     "h1_accent": "with you.",
     "subtitle": "Automations, AI agents, content: we take on everything AI-related in your company. And we stay afterwards, to keep it moving with your business.",
-    "cta_primary": "Book a free diagnostic",
+    "cta_primary": "Book your diagnostic",
     "cta_secondary": "See what we put in place",
     "card": {
       "rows": [
@@ -304,7 +305,7 @@
     "label": "Get started",
     "h2": "Your first system can be running before the month is out.",
     "subtitle": "One conversation to walk through your business, find what can be handed over first, and leave with the priority to tackle.",
-    "cta": "Book my diagnostic",
+    "cta": "Book your diagnostic",
     "reassurance": "Free • No commitment • Answer within 24h",
     "agenda_intro": "Or book your slot directly.",
     "agenda_load": "Show the calendar",

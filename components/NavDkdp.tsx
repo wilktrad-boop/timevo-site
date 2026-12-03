@@ -163,7 +163,9 @@ export default function NavDkdp() {
           onMouseEnter={e => (e.currentTarget.style.opacity = "0.85")}
           onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
         >
-          {t("cta")} <Arrow size={12} color="var(--bg)" />
+          <span className="nav-cta-long">{t("cta")}</span>
+          <span className="nav-cta-short">{t("cta_short")}</span>
+          <Arrow size={12} color="var(--bg)" />
         </a>
 
         <button
