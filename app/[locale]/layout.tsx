@@ -112,8 +112,8 @@ export default async function LocaleLayout({
     >
       <body style={{ background: "var(--bg)", color: "var(--text)" }}>
         <script
-          src="https://app.rybbit.io/api/script.js"
-          data-site-id="3c0df62af0c0"
+          src="https://mesure.timevo.io/api/script.js"
+          data-site-id="1e32a4ae4905"
           defer
         />
         <NextIntlClientProvider messages={messages}>
