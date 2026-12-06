@@ -17,9 +17,9 @@ import StickyMobileCta from "@/components/StickyMobileCta";
 import { ORG_JSONLD } from "@/lib/entite";
 
 /**
- * Fiche d'établissement plutôt que service national : le copy v5 ancre
- * l'agence à Thonon-les-Bains et la FAQ répond « Vous êtes où ? ». La
- * déclaration doit dire la même chose que la page. Elle vit dans lib/entite.ts,
+ * Fiche d'établissement plutôt que service national : l'agence est à
+ * Thonon-les-Bains (siège) et à Montpellier, et la FAQ « Vous êtes où ? »
+ * le dit. La déclaration doit dire la même chose que la page. Elle vit dans lib/entite.ts,
  * avec l'identifiant que reprennent toutes les autres pages.
  */
 const jsonLd = ORG_JSONLD;
