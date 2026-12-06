@@ -8,6 +8,7 @@ import Pillars from "@/components/Pillars";
 import ContactCard from "@/components/ContactCard";
 import ScrollFadeIn from "@/components/ScrollFadeIn";
 import StickyMobileCta from "@/components/StickyMobileCta";
+import { ORG_REF } from "@/lib/entite";
 
 type Locale = (typeof routing.locales)[number];
 
@@ -111,11 +112,7 @@ export default async function SolutionsIndexPage({
       "@type": "Service",
       name: serviceLabels[i],
       url: `${solutionsUrl}/${slug}`,
-      provider: {
-        "@type": "ProfessionalService",
-        name: "Timevo",
-        url: "https://www.timevo.io",
-      },
+      provider: ORG_REF,
     })),
   };
 
