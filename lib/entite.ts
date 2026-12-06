@@ -30,7 +30,9 @@ export const TELEPHONE = "";
  * fiche Google Business Profile, fiche Wikidata, annuaire-entreprises…).
  * Affichés aussi en pied de page.
  */
-export const SAME_AS: { label: string; url: string }[] = [];
+export const SAME_AS: { label: string; url: string }[] = [
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/timevo-agency/" },
+];
 
 type Founder = { name: string; jobTitle: string; sameAs: string[] };
 
@@ -38,12 +40,15 @@ export const FOUNDERS: Founder[] = [
   {
     name: "Willy Paul",
     jobTitle: "Cofondateur, technique et automatisation",
-    sameAs: ["https://www.instagram.com/willy_timevo/"],
+    sameAs: [
+      "https://www.linkedin.com/in/willy-paul-timevo/",
+      "https://www.instagram.com/willy_timevo/",
+    ],
   },
   {
     name: "Maxime Doublet",
     jobTitle: "Cofondateur, stratégie et commercial",
-    sameAs: [],
+    sameAs: ["https://www.linkedin.com/in/maxime-doublet-timevo/"],
   },
 ];
 
