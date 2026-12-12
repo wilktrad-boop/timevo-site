@@ -14,42 +14,15 @@ import {
   IconAlert, IconTarget, IconTrend, IconGrid, IconSpark,
 } from "@/components/SectionIcons";
 import StickyMobileCta from "@/components/StickyMobileCta";
+import { ORG_JSONLD } from "@/lib/entite";
 
 /**
- * Fiche d'établissement plutôt que service national : le copy v5 ancre
- * l'agence à Thonon-les-Bains et la FAQ répond « Vous êtes où ? ». La
- * déclaration doit dire la même chose que la page.
+ * Fiche d'établissement plutôt que service national : l'agence est à
+ * Thonon-les-Bains (siège) et à Montpellier, et la FAQ « Vous êtes où ? »
+ * le dit. La déclaration doit dire la même chose que la page. Elle vit dans lib/entite.ts,
+ * avec l'identifiant que reprennent toutes les autres pages.
  */
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Timevo",
-  url: "https://www.timevo.io",
-  logo: "https://www.timevo.io/icon.svg",
-  email: "hello@timevo.io",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Thonon-les-Bains",
-    addressRegion: "Haute-Savoie",
-    postalCode: "74200",
-    addressCountry: "FR",
-  },
-  areaServed: [
-    { "@type": "City", name: "Thonon-les-Bains" },
-    { "@type": "City", name: "Évian-les-Bains" },
-    { "@type": "City", name: "Annemasse" },
-    { "@type": "City", name: "Genève" },
-    { "@type": "Country", name: "France" },
-  ],
-  description:
-    "Agence IA à Thonon-les-Bains. Automatisations sur mesure, agents IA et contenu pour les PME, construits puis maintenus dans la durée.",
-  serviceType: [
-    "Automatisation de processus",
-    "Agents IA",
-    "Création de sites web",
-    "SEO",
-  ],
-};
+const jsonLd = ORG_JSONLD;
 
 export default async function Home({
   params,

@@ -297,7 +297,7 @@
       ],
       [
         "Vous êtes où ?",
-        "À Thonon-les-Bains. On se déplace dans le Chablais, sur Évian, Annemasse et le bassin genevois, et on travaille à distance partout ailleurs en France."
+        "À Thonon-les-Bains et à Montpellier. Côté Léman, on se déplace dans le Chablais, sur Évian, Annemasse et le bassin genevois ; côté Hérault, à Montpellier, Sète, Béziers et Nîmes. Partout ailleurs en France, on travaille à distance."
       ]
     ]
   },
@@ -311,12 +311,12 @@
     "agenda_load": "Afficher l'agenda",
     "agenda_note": "L'agenda est fourni par Calendly, qui dépose ses propres cookies. Il ne se charge qu'après votre clic.",
     "email": "hello@timevo.io",
-    "city": "Thonon-les-Bains"
+    "city": "Thonon-les-Bains · Montpellier"
   },
   "footer": {
     "tagline": "Agence IA indépendante.\nAutomatisations · Agents IA · Contenu.",
-    "address": "Thonon-les-Bains · Haute-Savoie · France",
-    "copyright": "© 2026 Timevo · Agence IA, Thonon-les-Bains",
+    "address": "Thonon-les-Bains · Montpellier · France",
+    "copyright": "© 2026 Timevo · Agence IA, Thonon-les-Bains et Montpellier",
     "legal": "Mentions légales",
     "privacy": "Politique de confidentialité",
     "gdpr": "RGPD",
@@ -1067,7 +1067,7 @@
           ],
           [
             "En distanciel ou en présentiel ?",
-            "Les deux. Présentiel à Thonon-les-Bains ou chez vous. Distanciel sur Meet ou Teams, avec exercices live."
+            "Les deux. Présentiel à Thonon-les-Bains, à Montpellier ou chez vous. Distanciel sur Meet ou Teams, avec exercices live."
           ]
         ]
       },

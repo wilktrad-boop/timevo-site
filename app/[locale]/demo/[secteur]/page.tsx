@@ -11,6 +11,7 @@ import DashboardShell from "@/components/demo/DashboardShell";
 import { DEMO_DASHBOARDS, DEMO_SLUGS } from "@/lib/demoDashboards";
 import type { Locale } from "@/lib/pageLabels";
 import { serviceLinks, sectorLinks, cityLinks, sectorLink, LINK_LABELS } from "@/lib/links";
+import { ORG_REF } from "@/lib/entite";
 
 const BASE = "https://www.timevo.io";
 
@@ -84,11 +85,7 @@ export default async function DemoPage({
     url,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    provider: {
-      "@type": "ProfessionalService",
-      name: "Timevo",
-      url: BASE,
-    },
+    provider: ORG_REF,
     // La page est une démonstration : on ne revendique ni prix ni avis.
     isAccessibleForFree: true,
   };

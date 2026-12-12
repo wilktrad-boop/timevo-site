@@ -19,6 +19,7 @@ import {
   demoLink,
   LINK_LABELS,
 } from "@/lib/links";
+import { ORG_REF } from "@/lib/entite";
 
 const BASE = "https://www.timevo.io";
 
@@ -95,11 +96,7 @@ export default async function SectorPageRoute({
     description: s.metaDescription,
     url,
     serviceType: locale === "fr" ? "Automatisation de processus" : "Process automation",
-    provider: {
-      "@type": "ProfessionalService",
-      name: "Timevo",
-      url: BASE,
-    },
+    provider: ORG_REF,
     areaServed: ["FR", "BE", "CH"],
     audience: {
       "@type": "BusinessAudience",

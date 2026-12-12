@@ -7,6 +7,7 @@ import {
   LINK_LABELS,
   type Locale,
 } from "@/lib/links";
+import { SAME_AS } from "@/lib/entite";
 
 const SOLUTIONS_TITLES = new Set(["Solutions"]);
 
@@ -87,6 +88,20 @@ export default async function FooterDkdp() {
               <a href="mailto:hello@timevo.io" style={{ color: "var(--dim)", textDecoration: "none" }}>
                 hello@timevo.io
               </a>
+              {/* Profils officiels (lib/entite.ts) : relient le site à ses comptes
+                  pour les moteurs, comme le sameAs des données structurées. */}
+              {SAME_AS.length > 0 && (
+                <div style={{ marginTop: 6 }}>
+                  {SAME_AS.map((s, i) => (
+                    <span key={s.url}>
+                      {i > 0 && " · "}
+                      <a href={s.url} rel="me noopener" target="_blank" className="footer-link" style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>
+                        {s.label}
+                      </a>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

@@ -10,6 +10,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import StickyMobileCta from "@/components/StickyMobileCta";
 import { LINK_LABELS, serviceLinks, sectorLinks } from "@/lib/links";
 import type { Locale } from "@/lib/pageLabels";
+import { ORG_REF } from "@/lib/entite";
 
 const SLUG = "facturation-electronique";
 const BASE = "https://www.timevo.io";
@@ -84,11 +85,7 @@ export default async function Page({
     description: t("meta_description"),
     url: pageUrl,
     serviceType: t("breadcrumb"),
-    provider: {
-      "@type": "ProfessionalService",
-      name: "Timevo",
-      url: BASE,
-    },
+    provider: ORG_REF,
     areaServed: "FR",
   };
 
