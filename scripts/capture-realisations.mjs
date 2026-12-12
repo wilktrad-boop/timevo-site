@@ -54,6 +54,16 @@ for (const [slug, url] of SITES) {
     }
   }
 
+  // Vidéo en lecture automatique : on l'arrête à 1 s, sinon l'image change à chaque capture.
+  await page.evaluate(async () => {
+    for (const video of document.querySelectorAll("video")) {
+      video.pause();
+      video.currentTime = 1;
+      await new Promise(resolve => { video.onseeked = resolve; setTimeout(resolve, 1500); });
+    }
+  });
+  await page.waitForTimeout(400);
+
   const file = path.join(OUT_DIR, `${slug}.jpg`);
   await page.screenshot({ path: file, type: "jpeg", quality: 74 });
   const { size } = await stat(file);
