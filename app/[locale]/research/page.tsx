@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import ResearchPage from "@/components/ResearchPage";
-import { RESEARCH_EMAIL } from "@/lib/contact";
 import { LINK_LABELS, RESEARCH_PATH, type Locale } from "@/lib/links";
+import { ORG_REF } from "@/lib/entite";
 
 const BASE = "https://www.timevo.io";
 
@@ -74,7 +74,7 @@ export default async function Page({
     url: pageUrl,
     inLanguage: locale === "fr" ? "fr" : "en-GB",
     serviceType: locale === "fr" ? "Traduction pour les études de marché" : "Translation for market research",
-    provider: { "@type": "ProfessionalService", name: "Timevo", url: BASE, email: RESEARCH_EMAIL },
+    provider: ORG_REF,
   };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

@@ -10,6 +10,7 @@ import LivretForm from "@/components/LivretForm";
 import { Arrow, MonoLabel, PillGhost, PillPrimary } from "@/components/primitives";
 import { LIVRET, LIVRET_PATH } from "@/lib/ressources";
 import { SCREEN_SIZES } from "@/lib/sectors";
+import { ORG_REF } from "@/lib/entite";
 
 const BASE = "https://www.timevo.io";
 const URL = `${BASE}${LIVRET_PATH}`;
@@ -60,7 +61,7 @@ export default async function LivretPage({ params }: { params: Promise<{ locale:
     inLanguage: "fr",
     isAccessibleForFree: true,
     encodingFormat: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    publisher: { "@type": "ProfessionalService", name: "Timevo", url: BASE },
+    publisher: ORG_REF,
   };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

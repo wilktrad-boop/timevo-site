@@ -15,6 +15,7 @@ import {
   realisationsLink,
   LINK_LABELS,
 } from "@/lib/links";
+import { ORG_ID } from "@/lib/entite";
 
 const BASE = "https://www.timevo.io";
 
@@ -61,6 +62,7 @@ export function GeoPageContent({ citySlug, locale }: { citySlug: string; locale:
     "@type": "ProfessionalService",
     name: `Timevo — ${c.city}`,
     url,
+    parentOrganization: { "@id": ORG_ID },
     image: `${BASE}/og-image.png`,
     description: c.metaDescription,
     address: {

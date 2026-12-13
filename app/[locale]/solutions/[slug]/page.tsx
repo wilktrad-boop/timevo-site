@@ -15,6 +15,7 @@ import {
   cityLinks,
   LINK_LABELS,
 } from "@/lib/links";
+import { ORG_REF } from "@/lib/entite";
 
 type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 type Locale = (typeof routing.locales)[number];
@@ -105,11 +106,7 @@ export default async function ServicePage({
     description: tService("meta_description"),
     url: pageUrl,
     serviceType: breadcrumbLabel,
-    provider: {
-      "@type": "ProfessionalService",
-      name: "Timevo",
-      url: "https://www.timevo.io",
-    },
+    provider: ORG_REF,
     areaServed: ["FR", "BE", "CH"],
     audience: {
       "@type": "BusinessAudience",
