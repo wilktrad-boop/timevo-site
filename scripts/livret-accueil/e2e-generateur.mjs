@@ -49,10 +49,39 @@ async function ouvrirOutil(page, email = "test@livret.invalid") {
   return etape;
 }
 
+/**
+ * Mesure d'audience : le script du site se charge normalement, mais ses envois sont retenus
+ * ici (rien ne part vers la vraie mesure) et les événements du générateur sont gardés pour
+ * vérification. Le rendez-vous Calendly est remplacé par une page vide.
+ */
+async function retenirMesure(ctx, evenements) {
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST, OPTIONS" };
+  await ctx.route(/\/track$/, async route => {
+    const req = route.request();
+    if (req.method() === "POST") {
+      try { const d = req.postDataJSON(); if (d?.type === "custom_event") evenements.push(d); } catch { /* envoi illisible : ignoré */ }
+    }
+    await route.fulfill({ status: req.method() === "OPTIONS" ? 204 : 200, headers: cors, contentType: "application/json", body: req.method() === "OPTIONS" ? "" : "{}" });
+  });
+  await ctx.route("https://calendly.com/**", route => route.fulfill({ status: 200, contentType: "text/html", body: "<title>rendez-vous</title>" }));
+}
+
+/** Attend qu'un événement du générateur ait été émis ; renvoie ses propriétés sous forme de texte. */
+async function attendreEvenement(page, evenements, nom, contient = "") {
+  for (let i = 0; i < 50; i++) {
+    const e = evenements.find(x => x.event_name === nom && JSON.stringify(x).includes(contient));
+    if (e) return e;
+    await page.waitForTimeout(100);
+  }
+  assert.fail(`événement « ${nom} »${contient ? ` (${contient})` : ""} non émis ; reçus : ${evenements.map(x => x.event_name).join(", ") || "aucun"}`);
+}
+
 const browser = await chromium.launch();
 try {
   // 1. Desktop : parcours complet jusqu'au PDF
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, reducedMotion: "reduce" });
+  const evenements = [];
+  await retenirMesure(ctx, evenements);
   const p = await ctx.newPage();
   await p.goto(URL, { waitUntil: "networkidle" });
   const mode = await ouvrirOutil(p);
@@ -147,6 +176,23 @@ try {
   assert.ok(await p.locator('.livret-gen.rr-block').count() === 1, "rr-block absent");
   await encart.screenshot({ path: path.join(OUT, "encart-apres-telechargement.png") });
   console.log("ok   encart après téléchargement");
+
+  // Événements de mesure : une étape du parcours = un événement, sans donnée personnelle.
+  await attendreEvenement(p, evenements, "livret_code_demande");
+  await attendreEvenement(p, evenements, "livret_outil_ouvert");
+  await attendreEvenement(p, evenements, "livret_pdf_telecharge");
+  for (const [zone, lien] of [["encart", rdv], ["bande", pont.locator(`a[href="${CONTACT_HREF}"]`)]]) {
+    const [onglet] = await Promise.all([ctx.waitForEvent("page"), lien.click()]);
+    await onglet.close();
+    await attendreEvenement(p, evenements, "livret_clic_diagnostic", zone);
+  }
+  const noms = evenements.map(e => e.event_name);
+  for (const n of ["livret_code_demande", "livret_outil_ouvert", "livret_pdf_telecharge"]) {
+    assert.equal(noms.filter(x => x === n).length, 1, `« ${n} » émis ${noms.filter(x => x === n).length} fois au lieu d'une`);
+  }
+  assert.equal(noms.filter(x => x === "livret_clic_diagnostic").length, 2, "un événement par clic sur le rendez-vous");
+  assert.ok(!/livret\.invalid|Conciergerie Test|Chalet des Pins/.test(JSON.stringify(evenements.map(e => [e.event_name, e.properties]))), "donnée personnelle dans un événement");
+  console.log("ok   événements de mesure :", noms.join(", "));
   console.log("ok   PDF téléchargé", pdfPath);
 
   // 2. Brouillon retrouvé après rechargement, puis effacé
@@ -184,7 +230,9 @@ try {
   await ctx.close();
 
   // 4. Mobile 375 px : onglets, pas de défilement horizontal
-  const m = await (await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, reducedMotion: "reduce" })).newPage();
+  const ctxMobile = await browser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
+  await retenirMesure(ctxMobile, []);
+  const m = await ctxMobile.newPage();
   await m.goto(URL, { waitUntil: "networkidle" });
   const [gw, giw] = await m.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   assert.equal(gw, giw, `écran d'entrée : défilement horizontal à 375 px (${gw} > ${giw})`);

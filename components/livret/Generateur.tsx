@@ -22,6 +22,7 @@ function lireAcces(): Acces | null {
 }
 import { Arrow } from "../primitives";
 import { CONTACT_HREF, LIBELLE_DIAGNOSTIC } from "@/lib/contact";
+import { suivre, attributsClicDiagnostic, EVENEMENTS_LIVRET } from "@/lib/livret/suivi";
 
 const LOGO_MAX = 1024 * 1024;
 /** Photo brute acceptée avant réduction (une photo de téléphone pèse 3 à 8 Mo). */
@@ -120,6 +121,8 @@ export default function Generateur() {
   const [envoi, setEnvoi] = useState<"aucun" | "encours" | "ok" | "echec">("aucun");
   const ouvrir = useCallback((a: Acces) => {
     setAcces(a);
+    // « non » : outil ouvert sans code, faute de configuration côté serveur.
+    suivre(EVENEMENTS_LIVRET.outilOuvert, { code_verifie: a.acces ? "oui" : "non" });
     try { window.localStorage.setItem(CLE_ACCES, JSON.stringify(a)); } catch { /* accès redemandé à la prochaine visite */ }
   }, []);
 
@@ -191,6 +194,7 @@ export default function Generateur() {
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
       setPdfEtat("ok");
+      suivre(EVENEMENTS_LIVRET.pdfTelecharge);
       // Copie par email, à l'adresse vérifiée seulement (sans jeton : outil ouvert sans code).
       if (acces?.acces) {
         setEnvoi("encours");
@@ -319,7 +323,7 @@ export default function Generateur() {
               </p>
               {/* Le rendez-vous est l'action principale ; même bouton que dans le rapport de l'analyse d'avis. */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 18px", alignItems: "center" }}>
-                <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{LIBELLE_DIAGNOSTIC}</a>
+                <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" {...attributsClicDiagnostic("encart")} style={{ display: "inline-block", padding: "12px 20px", borderRadius: 999, background: "var(--text)", color: "var(--bg)", fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{LIBELLE_DIAGNOSTIC}</a>
                 <a href="/fr/automatisation-pour/conciergerie" style={{ fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, color: "var(--accent-soft)" }}>Voir l&apos;offre conciergerie</a>
               </div>
             </div>

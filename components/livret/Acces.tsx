@@ -6,6 +6,7 @@ import {
 } from "@/app/[locale]/ressources/livret-accueil-airbnb/creer/actions";
 import { LIVRET, LOGEMENTS_OPTIONS, GENERATEUR } from "@/lib/ressources";
 import { Arrow } from "../primitives";
+import { suivre, EVENEMENTS_LIVRET } from "@/lib/livret/suivi";
 
 /** Ce que le générateur garde dans le navigateur une fois l'accès ouvert. */
 export type Acces = { email: string; acces: string | null };
@@ -60,9 +61,12 @@ export default function AccesGenerateur({ onOuvert }: { onOuvert: (a: Acces) => 
   const [state, action, pending] = useActionState<AccesState, FormData>(demanderCode, { status: "idle" });
   const [recommencer, setRecommencer] = useState(false);
 
-  useEffect(() => { if (state.status === "ouvert") onOuvert({ email: state.email, acces: state.acces }); }, [state, onOuvert]);
+  useEffect(() => {
+    if (state.status === "code") suivre(EVENEMENTS_LIVRET.codeDemande);
+    if (state.status === "ouvert") onOuvert({ email: state.email, acces: state.acces });
+  }, [state, onOuvert]);
 
-  const err = state.status === "erreur" ? state : null;
+  const err =state.status === "erreur" ? state : null;
   const v = err?.valeurs;
   const message = (champ: "email" | "logements" | "consent") => err?.champ === champ
     ? <p id={`acces-${champ}-error`} style={erreur}>{champ === "email" ? F.errorEmail : champ === "consent" ? A.errorConsent : F.errorLogements}</p>
