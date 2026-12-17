@@ -6,6 +6,9 @@
  *   npm i -D playwright && npx playwright install chromium
  *   node scripts/capture-realisations.mjs
  *
+ * Pour ne refaire qu'une capture, passer son slug :
+ *   node scripts/capture-realisations.mjs deus-ex-machina
+ *
  * Les URLs doivent rester alignées sur lib/realisations.ts.
  */
 import { chromium } from "playwright";
@@ -19,7 +22,16 @@ const SITES = [
   ["yannick-hulin", "https://yannickhulin.fr/"],
   ["agence-laverne", "https://www.agencelavernepaysagistes.fr/"],
   ["agence-traduction-juridique", "https://www.agence-traduction-juridique.fr/"],
+  ["deus-ex-machina", "https://deusexmachina-theatre.fr/"],
 ];
+
+const only = process.argv.slice(2);
+const unknown = only.filter(slug => !SITES.some(([known]) => known === slug));
+if (unknown.length) {
+  console.error(`Slug inconnu : ${unknown.join(", ")}`);
+  process.exit(1);
+}
+const sites = only.length ? SITES.filter(([slug]) => only.includes(slug)) : SITES;
 
 const COOKIE_BUTTONS = [
   "#tarteaucitronPersonalize2",
@@ -36,7 +48,7 @@ const ctx = await browser.newContext({
   deviceScaleFactor: 0.62, // → 794 × 496, la taille d'affichage des cartes
 });
 
-for (const [slug, url] of SITES) {
+for (const [slug, url] of sites) {
   const page = await ctx.newPage();
   try {
     await page.goto(url, { waitUntil: "networkidle", timeout: 45000 });

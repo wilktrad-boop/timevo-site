@@ -36,7 +36,27 @@ export const REALISATIONS: readonly Realisation[] = [
     url: "https://www.agence-traduction-juridique.fr/",
     image: "/realisations/agence-traduction-juridique.jpg",
   },
+  {
+    slug: "deus-ex-machina",
+    url: "https://deusexmachina-theatre.fr/",
+    image: "/realisations/deus-ex-machina.jpg",
+  },
 ];
+
+/** Les sites montrés en exemple sur /solutions/sites-web, dans l'ordre d'affichage. */
+export const SITES_WEB_SLUGS = [
+  "mon-espace-piscine",
+  "yannick-hulin",
+  "agence-traduction-juridique",
+  "deus-ex-machina",
+] as const;
+
+/** Chaque site garde son index dans `realisations.items`, pour retrouver sa fiche. */
+export const SITES_WEB: readonly (Realisation & { index: number })[] = SITES_WEB_SLUGS.map(slug => {
+  const index = REALISATIONS.findIndex(site => site.slug === slug);
+  if (index < 0) throw new Error(`Réalisation inconnue : ${slug}`);
+  return { ...REALISATIONS[index], index };
+});
 
 /** Dimensions natives des captures (viewport 1280×800 × DPR 0.62). */
 export const SHOT_WIDTH = 794;

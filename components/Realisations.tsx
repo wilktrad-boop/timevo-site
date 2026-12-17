@@ -2,11 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { Arrow } from "./primitives";
 import { REALISATIONS, SHOT_WIDTH, SHOT_HEIGHT } from "@/lib/realisations";
 
-type Item = { meta: string; title: string; description: string; chips: string[] };
+export type RealisationItem = { meta: string; title: string; description: string; chips: string[] };
 
 export default async function Realisations() {
   const t = await getTranslations("realisations");
-  const items = t.raw("items") as Item[];
+  const items = t.raw("items") as RealisationItem[];
 
   return (
     <section style={{ padding: "24px 28px 96px" }}>
@@ -44,7 +44,7 @@ const linkStyle = {
   fontSize: 13, fontWeight: 600, textDecoration: "none",
 } as const;
 
-function RealisationCard({ meta, title, description, chips, url, image, alt, cta, instagram, ctaInstagram }: Item & {
+export function RealisationCard({ meta, title, description, chips, url, image, alt, cta, instagram, ctaInstagram }: RealisationItem & {
   url: string; image: string; alt: string; cta: string; instagram?: string; ctaInstagram: string;
 }) {
   return (

@@ -576,12 +576,12 @@
   },
   "realisations": {
     "meta_title": "Réalisations : les sites qu'on a conçus et développés",
-    "meta_description": "Les sites que nous avons construits : pisciniste, courtier en crédit, habitat et jardin, traduction juridique. Vitrines, devis en ligne, SEO, Instagram.",
+    "meta_description": "Quelques-uns des sites que nous avons construits : pisciniste, courtier en crédit, traduction juridique, théâtre. Vitrines, devis en ligne, SEO.",
     "eyebrow": "RÉALISATIONS",
     "h1_line1": "Des sites qui travaillent.",
     "h1_line2": "Pas des brochures en ligne.",
-    "subtitle": "Chaque site qu'on livre a un travail à faire : faire venir en magasin, remplir un formulaire, sortir un devis. Voici ce qu'on a construit.",
-    "section_label": "SITES CONÇUS ET DÉVELOPPÉS PAR TIMEVO",
+    "subtitle": "Chaque site qu'on livre a un travail à faire : faire venir en magasin, remplir un formulaire, sortir un devis. Voici quelques exemples de ce qu'on a construit.",
+    "section_label": "QUELQUES SITES CONÇUS ET DÉVELOPPÉS PAR TIMEVO",
     "cta_site": "Voir le site",
     "cta_instagram": "Voir le compte Instagram",
     "shot_alt": "Page d'accueil du site {name}",
@@ -624,6 +624,16 @@
           "Site vitrine",
           "Devis automatisé",
           "SEO"
+        ]
+      },
+      {
+        "meta": "Compagnie de théâtre — Valence (26)",
+        "title": "Deus Ex Machina Théâtre",
+        "description": "Programme de la saison, fiches spectacles, galerie photo et formulaire de contact, dans la charte tirée de l'affiche de la compagnie. L'association met ses dates et ses contenus à jour elle-même, depuis un espace d'administration.",
+        "chips": [
+          "Site vitrine",
+          "Agenda des spectacles",
+          "Espace d'administration"
         ]
       }
     ]
@@ -1079,14 +1089,14 @@
       }
     },
     "sites-web": {
-      "meta_title": "Création de site web pour PME",
-      "meta_description": "Création de site web pour PME : vitrine, landing page, e-commerce, refonte. Code propre, performant, qui vous appartient. Pas de Wix, pas de dépendance.",
+      "meta_title": "Création de site web sur mesure pour PME",
+      "meta_description": "Création de site web sur mesure pour PME : vitrine, landing page, e-commerce, refonte. Des exemples de sites à voir. Code propre, qui vous appartient.",
       "hero": {
         "eyebrow": "CRÉATION DE SITE WEB",
-        "h1": "Création de site web pour PME. Pensé pour convertir, pas pour décorer.",
+        "h1": "Création de site web sur mesure pour PME. Pensé pour convertir, pas pour décorer.",
         "subtitle": "Vitrines, landing pages, e-commerce, refontes. Code propre, performant, optimisé pour le SEO. Vous restez propriétaire de tout.",
         "cta_primary": "Réserver un diagnostic gratuit",
-        "cta_secondary": "↓ Voir les formats"
+        "cta_secondary": "↓ Voir nos réalisations"
       },
       "audience": {
         "label": "Pour qui",
@@ -1103,7 +1113,7 @@
           {
             "n": "01",
             "title": "Un site cher qui ne convertit pas",
-            "desc": "Vous avez payé 8 000 € pour un site qui ressemble à un brochure. Joli, peut-être. Demandes de devis : zéro."
+            "desc": "Vous avez payé cher pour un site qui ressemble à une brochure. Joli, peut-être. Demandes de devis : zéro."
           },
           {
             "n": "02",
@@ -1148,26 +1158,11 @@
           }
         ]
       },
-      "case": {
-        "label": "Scénario type",
-        "h2": "Une refonte pour un cuisiniste.",
-        "before_label": "Avant",
-        "after_label": "Après",
-        "before": [
-          "Site Wix lent (5s de chargement)",
-          "Taux de demande de devis : 0,8%",
-          "Invisible sur Google (page 4+)",
-          "Modifications facturées 80 € pièce"
-        ],
-        "after": [
-          "Site Next.js, chargement en 1,2 s",
-          "Taux de demande de devis : 3,4%",
-          "Page 1 Google sur 12 mots-clés locaux",
-          "Modifications libres, propriétaire du code"
-        ],
-        "footnote": "Scénario type, pas un client existant. Les chiffres réels sont validés lors du diagnostic gratuit.",
-        "roi_label": "Retour sur investissement",
-        "roi_value": "14 semaines"
+      "realisations": {
+        "label": "Exemples de réalisations",
+        "h2": "Quatre exemples en ligne. Allez les voir.",
+        "subtitle": "Un pisciniste, un courtier en crédit, une agence de traduction juridique, une compagnie de théâtre. Quatre exemples parmi des dizaines de sites construits, pour des clients comme pour nos propres projets.",
+        "cta_all": "Voir toutes les réalisations"
       },
       "method": {
         "label": "Comment ça se passe",

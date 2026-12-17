@@ -576,12 +576,12 @@
   },
   "realisations": {
     "meta_title": "Our work: websites we designed and built",
-    "meta_description": "The websites we have built: a pool specialist, a mortgage broker, a home and garden portal, a legal translation agency. Brochure sites, online quotes, SEO, Instagram.",
+    "meta_description": "Some of the websites we have built: pool specialist, mortgage broker, legal translation agency, theatre company. Brochure sites, online quotes, SEO.",
     "eyebrow": "OUR WORK",
     "h1_line1": "Websites that do a job.",
     "h1_line2": "Not online brochures.",
-    "subtitle": "Every site we ship has work to do: bring people into the shop, fill in a form, produce a quote. Here is what we have built.",
-    "section_label": "WEBSITES DESIGNED AND BUILT BY TIMEVO",
+    "subtitle": "Every site we ship has work to do: bring people into the shop, fill in a form, produce a quote. Here are a few examples of what we have built.",
+    "section_label": "A FEW WEBSITES DESIGNED AND BUILT BY TIMEVO",
     "cta_site": "Visit the site",
     "cta_instagram": "See the Instagram account",
     "shot_alt": "Homepage of {name}",
@@ -624,6 +624,16 @@
           "Brochure site",
           "Automated quotes",
           "SEO"
+        ]
+      },
+      {
+        "meta": "Theatre company — Valence, France",
+        "title": "Deus Ex Machina Théâtre",
+        "description": "Season programme, show pages, photo gallery and contact form, in a visual identity drawn from the company's poster. The association updates its dates and content itself, from an admin area.",
+        "chips": [
+          "Brochure site",
+          "Show calendar",
+          "Admin area"
         ]
       }
     ]
@@ -1079,14 +1089,14 @@
       }
     },
     "sites-web": {
-      "meta_title": "Website creation for SMBs",
-      "meta_description": "Website creation for SMBs: showcase, landing page, e-commerce, redesign. Clean, performant code that you own. No Wix, no dependency.",
+      "meta_title": "Custom website creation for SMBs",
+      "meta_description": "Custom website creation for SMBs: showcase, landing page, e-commerce, redesign. Example sites to see. Clean code that you own.",
       "hero": {
         "eyebrow": "WEBSITE CREATION",
-        "h1": "Website creation for SMBs. Built to convert, not to decorate.",
+        "h1": "Custom website creation for SMBs. Built to convert, not to decorate.",
         "subtitle": "Showcase sites, landing pages, e-commerce, redesigns. Clean, performant code, SEO-ready. You stay the owner of everything.",
         "cta_primary": "Book a free diagnostic",
-        "cta_secondary": "↓ See the formats"
+        "cta_secondary": "↓ See our work"
       },
       "audience": {
         "label": "For whom",
@@ -1103,7 +1113,7 @@
           {
             "n": "01",
             "title": "An expensive site that doesn't convert",
-            "desc": "You paid €8,000 for a site that looks like a brochure. Pretty, maybe. Inbound leads: zero."
+            "desc": "You paid a lot for a site that looks like a brochure. Pretty, maybe. Inbound leads: zero."
           },
           {
             "n": "02",
@@ -1148,26 +1158,11 @@
           }
         ]
       },
-      "case": {
-        "label": "Typical scenario",
-        "h2": "A kitchen designer's website redesign.",
-        "before_label": "Before",
-        "after_label": "After",
-        "before": [
-          "Slow Wix site (5s load)",
-          "Quote request rate: 0.8%",
-          "Invisible on Google (page 4+)",
-          "Edits billed at €80 each"
-        ],
-        "after": [
-          "Next.js site, 1.2s load",
-          "Quote request rate: 3.4%",
-          "Page 1 on Google for 12 local keywords",
-          "Free edits, owner of the code"
-        ],
-        "footnote": "Typical scenario, not an existing client. Real figures are validated during the free diagnostic.",
-        "roi_label": "Payback period",
-        "roi_value": "14 weeks"
+      "realisations": {
+        "label": "Examples of our work",
+        "h2": "Four live examples. Go and see them.",
+        "subtitle": "A pool specialist, a mortgage broker, a legal translation agency, a theatre company. Four examples among dozens of sites built, for clients as well as for our own projects.",
+        "cta_all": "See all our work"
       },
       "method": {
         "label": "How it works",

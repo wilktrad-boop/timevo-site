@@ -1,11 +1,13 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Arrow, PillPrimary, PillGhost, MonoLabel } from "./primitives";
 import ScrollFadeIn from "./ScrollFadeIn";
+import { RealisationCard, type RealisationItem } from "./Realisations";
 import {
   IllustrationAutomatisation, IllustrationAgentsIA, IllustrationFormation,
   IllustrationSitesWeb, IllustrationSEO, IllustrationReseauxSociaux,
 } from "./PillarIllustrations";
 import { CONTACT_HREF } from "@/lib/contact";
+import { SITES_WEB } from "@/lib/realisations";
 
 const HERO_ILLUSTRATIONS: Record<string, React.ReactNode> = {
   "automatisation": <IllustrationAutomatisation />,
@@ -18,13 +20,16 @@ const HERO_ILLUSTRATIONS: Record<string, React.ReactNode> = {
 
 export default async function ServiceTemplate({ slug }: { slug: string }) {
   const t = await getTranslations(`services.${slug}`);
+  // Une solution montre soit des sites livrés, juste sous le hero, soit un scénario type.
+  const hasRealisations = t.has("realisations.h2");
 
   return (
     <>
-      <ServiceHero t={t} slug={slug} />
+      <ServiceHero t={t} slug={slug} secondaryHref={hasRealisations ? "#realisations" : "#deliverables"} />
+      {hasRealisations && <ScrollFadeIn><ServiceRealisations t={t} /></ScrollFadeIn>}
       <ScrollFadeIn><ServiceProblem t={t} /></ScrollFadeIn>
       <ScrollFadeIn><ServiceDeliverables t={t} /></ScrollFadeIn>
-      <ScrollFadeIn><ServiceCase t={t} /></ScrollFadeIn>
+      {!hasRealisations && <ScrollFadeIn><ServiceCase t={t} /></ScrollFadeIn>}
       <ScrollFadeIn><ServiceMethod t={t} /></ScrollFadeIn>
       <ScrollFadeIn><ServiceFaq t={t} /></ScrollFadeIn>
       <ScrollFadeIn><ServiceCta t={t} /></ScrollFadeIn>
@@ -36,7 +41,7 @@ type T = Awaited<ReturnType<typeof getTranslations>>;
 
 // ── 1. Hero ──────────────────────────────────────────────────────────
 
-function ServiceHero({ t, slug }: { t: T; slug: string }) {
+function ServiceHero({ t, slug, secondaryHref }: { t: T; slug: string; secondaryHref: string }) {
   const audienceItems = t.raw("audience.items") as string[];
   const illustration = HERO_ILLUSTRATIONS[slug];
 
@@ -101,7 +106,7 @@ function ServiceHero({ t, slug }: { t: T; slug: string }) {
             <PillPrimary href={CONTACT_HREF} large>
               {t("hero.cta_primary")} <Arrow color="#fff" size={14} />
             </PillPrimary>
-            <PillGhost href="#deliverables" large>
+            <PillGhost href={secondaryHref} large>
               {t("hero.cta_secondary")}
             </PillGhost>
           </div>
@@ -132,6 +137,60 @@ function ServiceHero({ t, slug }: { t: T; slug: string }) {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ── 1 bis. Réalisations ──────────────────────────────────────────────
+
+async function ServiceRealisations({ t }: { t: T }) {
+  const tReal = await getTranslations("realisations");
+  const locale = await getLocale();
+  const items = tReal.raw("items") as RealisationItem[];
+
+  return (
+    <section id="realisations" style={{ padding: "96px 28px", borderTop: "1px solid var(--border)" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <MonoLabel>{t("realisations.label")}</MonoLabel>
+        <h2 style={{
+          fontFamily: "var(--font-sans)", fontSize: "clamp(32px, 4.5vw, 56px)",
+          fontWeight: 500, letterSpacing: "-0.04em", lineHeight: 1.0,
+          margin: 0, marginBottom: 16, color: "var(--text)", maxWidth: 800,
+        }}>
+          {t("realisations.h2")}
+        </h2>
+        <p style={{
+          fontFamily: "var(--font-sans)", fontSize: 16, lineHeight: 1.55, color: "var(--dim)",
+          maxWidth: 640, margin: 0, marginBottom: 48,
+        }}>
+          {t("realisations.subtitle")}
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}
+          className="realisations-grid">
+          {SITES_WEB.map(site => (
+            <RealisationCard
+              key={site.slug}
+              {...items[site.index]}
+              url={site.url}
+              image={site.image}
+              alt={tReal("shot_alt", { name: items[site.index].title })}
+              cta={tReal("cta_site")}
+              instagram={site.instagram}
+              ctaInstagram={tReal("cta_instagram")}
+            />
+          ))}
+        </div>
+
+        <a href={`/${locale}/realisations`} style={{
+          marginTop: 32,
+          display: "inline-flex", alignItems: "center", gap: 8,
+          color: "var(--accent-soft)", fontFamily: "var(--font-sans)",
+          fontSize: 14, fontWeight: 600, textDecoration: "none",
+        }}>
+          {t("realisations.cta_all")} <Arrow size={12} />
+        </a>
       </div>
     </section>
   );
