@@ -21,7 +21,7 @@ const SERVICE_SLUGS = ["automatisation", "agents-ia", "formation", "sites-web", 
  * quand on touche au code.
  */
 const UPDATED = {
-  home: "2026-12-03",         // bouton « Réserver votre diagnostic » (hero, contact, nav)
+  home: "2026-12-18",         // rangée de logos clients sous le bandeau de chiffres
   services: "2026-12-17",     // page Création de site web : exemples de réalisations à la place du scénario type
   realisations: "2026-12-17", // ajout de Deus Ex Machina Théâtre
   sectors: "2026-11-21",      // page conciergerie, titres raccourcis, bouton « diagnostic gratuit »
