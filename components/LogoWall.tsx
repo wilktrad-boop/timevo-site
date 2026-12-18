@@ -1,45 +1,45 @@
 import { getTranslations } from "next-intl/server";
+import { CLIENTS } from "@/lib/clients";
 
-const logos = [
-  "Aquaviva", "Berney & Cie", "Vergers SAS", "Mobilier&Co", "Pool France",
-  "IMRO", "Habitat Plus", "Concorde", "Polomarco", "Leman Immo", "Solid SA", "Strike",
-];
-const repeated = [...logos, ...logos, ...logos];
-
+/**
+ * Rangée des logos clients, sous le bandeau de chiffres de l'accueil.
+ *
+ * Les logos sont posés, sans défilement : un bandeau qui tourne suggère une
+ * longue liste, et la liste est celle de `lib/clients.ts`, pas davantage.
+ */
 export default async function LogoWall() {
   const t = await getTranslations("logowall");
 
   return (
-    <section style={{
-      padding: "60px 0",
-      borderTop: "1px solid var(--border)",
-      borderBottom: "1px solid var(--border)",
-      overflow: "hidden",
-    }}>
-      <div style={{
-        textAlign: "center", marginBottom: 36, padding: "0 28px",
-        fontFamily: "var(--font-mono)", fontSize: 11,
-        color: "var(--dim)", letterSpacing: "0.12em", textTransform: "uppercase",
-      }}>
-        {t("label")}
-      </div>
-      <div style={{ overflow: "hidden" }}>
-        <div className="ticker-track-slow" style={{
-          display: "inline-flex", whiteSpace: "nowrap",
-          maskImage: "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
-          WebkitMaskImage: "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
+    <section aria-label={t("label")} style={{ padding: "0 28px 72px" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <div style={{
+          textAlign: "center", marginBottom: 28,
+          fontFamily: "var(--font-mono)", fontSize: 11,
+          color: "var(--dim)", letterSpacing: "0.12em", textTransform: "uppercase",
         }}>
-          {repeated.map((l, i) => (
-            <div key={i} style={{
-              display: "inline-flex", alignItems: "center", justifyContent: "center",
-              height: 56, padding: "0 36px",
-              fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 600,
-              color: "var(--dim)", letterSpacing: "-0.02em", opacity: 0.7, whiteSpace: "nowrap",
-            }}>
-              {l}
-            </div>
-          ))}
+          {t("label")}
         </div>
+        <ul className="logo-wall" style={{
+          listStyle: "none", margin: 0, padding: 0,
+          display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center",
+          gap: "28px 72px",
+        }}>
+          {CLIENTS.map(client => (
+            <li key={client.slug} style={{ display: "flex", alignItems: "center", lineHeight: 0 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- logo statique, pas de gain à l'optimiser */}
+              <img
+                src={client.logo}
+                alt={client.name}
+                width={Math.round(client.displayHeight * client.width / client.height)}
+                height={client.displayHeight}
+                loading="lazy"
+                decoding="async"
+                style={{ display: "block", opacity: 0.78 }}
+              />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

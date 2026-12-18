@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import NavDkdp from "@/components/NavDkdp";
 import HeroDkdp from "@/components/HeroDkdp";
 import StatsBand from "@/components/StatsBand";
+import LogoWall from "@/components/LogoWall";
 import BulletSection from "@/components/BulletSection";
 import SolutionCards from "@/components/SolutionCards";
 import CardSection from "@/components/CardSection";
@@ -69,6 +70,7 @@ export default async function Home({
       <main>
         <HeroDkdp />
         <StatsBand />
+        <LogoWall />
         <ScrollFadeIn><BulletSection ns="pain" id="probleme" icon={<IconAlert />} /></ScrollFadeIn>
         <ScrollFadeIn><SolutionCards /></ScrollFadeIn>
         <ScrollFadeIn><BulletSection ns="pourqui" id="pour-qui" icon={<IconTarget />} /></ScrollFadeIn>
