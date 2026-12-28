@@ -3,6 +3,7 @@ import { SECTOR_SLUGS } from "@/lib/sectors";
 import { CITY_SLUGS } from "@/lib/cities";
 import { DEMO_SLUGS } from "@/lib/demoDashboards";
 import { AVIS_PATH, COMMISSIONS_PATH, LIVRET_PATH } from "@/lib/ressources";
+import { CLASSEMENTS, RELEVE } from "@/lib/classements";
 import { RESEARCH_PATH } from "@/lib/links";
 
 const BASE = "https://www.timevo.io";
@@ -144,6 +145,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...CLASSEMENTS.map(c => ({
+      url: `${BASE}${c.path}`,
+      lastModified: RELEVE,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
 
     // Sociétés d'études : chaînes de traduction (FR + EN)
     ...(["fr", "en"] as const).map(locale => ({
