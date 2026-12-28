@@ -26,7 +26,7 @@ export const CRITERES = {
   client: { court: "Client nommé", texte: "Au moins un client nommé pour un projet d'IA ou d'automatisation. Les sites web, visuels et contenus ne comptent pas." },
   delai: { court: "Délai annoncé", texte: "Un délai chiffré est donné pour un premier projet. « Quelques semaines » ne compte pas." },
   suivi: { court: "Suivi décrit", texte: "Le site décrit ce qui se passe après la mise en service : maintenance, corrections ou accompagnement." },
-  local: { court: "Adresse locale", texte: "L'agence a une adresse à Montpellier ou dans l'Hérault." },
+  local: { court: "Adresse locale", texte: "L'agence publie une adresse à Montpellier ou dans l'Hérault." },
 } as const;
 
 export type CritereId = keyof typeof CRITERES;
@@ -406,11 +406,11 @@ export const AGENCES_MONTPELLIER: readonly Agence[] = [
   },
   {
     ...TIMEVO_BASE,
-    ville: "Thonon-les-Bains (74), déplacements annoncés à Montpellier",
+    ville: "Thonon-les-Bains (74), un fondateur à Montpellier",
     presentation:
-      "C'est l'agence qui publie cette page. Lancée en mai 2026 par Maxime Doublet et Willy Paul, elle construit des automatisations et des agents IA, puis assure la surveillance, les corrections et les évolutions. Elle annonce des déplacements à Montpellier, Sète, Béziers et Nîmes pour les étapes clés, le reste se faisant à distance.",
-    vigilance: "Pas d'adresse dans l'Hérault et aucun client montpelliérain publié. Agence récente, deux fondateurs, sans client nommé pour un projet d'automatisation. Prix fixé après l'audit.",
-    pourQui: "Une PME qui accepte de travailler surtout à distance et veut garder les mêmes interlocuteurs après la livraison.",
+      "C'est l'agence qui publie cette page. Lancée en mai 2026 par Maxime Doublet et Willy Paul, elle construit des automatisations et des agents IA, puis assure la surveillance, les corrections et les évolutions. Willy Paul, qui conçoit et livre les projets, est à Montpellier : l'audit et les étapes clés se font sur place, à Montpellier, Sète, Béziers ou Nîmes, le reste à distance.",
+    vigilance: "Siège à Thonon-les-Bains : pas d'adresse publiée dans l'Hérault, ni de client montpelliérain. Agence récente, deux fondateurs, sans client nommé pour un projet d'automatisation. Prix fixé après l'audit.",
+    pourQui: "Une PME de l'Hérault qui veut rencontrer la personne qui construit le système et garder les mêmes interlocuteurs après la livraison.",
     sources: [
       { label: "Page Montpellier", url: "https://www.timevo.io/fr/agence-automatisation-montpellier" },
       ...TIMEVO_BASE.sources,
@@ -545,10 +545,10 @@ export const CLASSEMENT_MONTPELLIER: Classement = {
   h1Fin: "comparatif 2027",
   reponse: [
     "Trois agences de Montpellier et de ses environs remplissent nos sept critères : Audelalia, Foxpilot et PIVTECH. Foxpilot est une agence de conseil et d'automatisation ; les deux autres reposent sur un développeur unique.",
-    "Six agences du comparatif ont une adresse dans l'Hérault. Trois interviennent depuis une autre ville, dont Timevo.",
+    "Six agences du comparatif ont une adresse publiée dans l'Hérault. Ethanolle et Flowt interviennent depuis Paris. Timevo a son siège à Thonon-les-Bains et l'un de ses deux fondateurs à Montpellier.",
   ],
   transparence:
-    "Timevo, qui publie ce comparatif, y figure. L'agence est basée à Thonon-les-Bains, pas à Montpellier, et perd donc le critère d'adresse. Son rang sort du même calcul que les autres. Aucune agence n'a payé ni été consultée pour apparaître ici.",
+    "Timevo, qui publie ce comparatif, y figure. L'un de ses deux fondateurs est à Montpellier, mais son siège est à Thonon-les-Bains et son site ne publie pas d'adresse dans l'Hérault : elle ne remplit donc pas le critère d'adresse. Son rang sort du même calcul que les autres. Aucune agence n'a payé ni été consultée pour apparaître ici.",
   methode: [
     "Nous sommes partis des agences visibles sur Google pour « agence IA Montpellier » et les recherches voisines, puis nous avons lu leur site le 28 décembre 2026. Sont retenues celles qui ont une adresse dans l'Hérault et une offre d'IA ou d'automatisation, et celles qui consacrent une page à Montpellier et y annoncent des interventions.",
     "Chaque critère est rempli ou ne l'est pas. Le rang suit le nombre de critères remplis ; à égalité, l'ordre est alphabétique. Nous n'attribuons aucune note de qualité : nous n'avons ni commandé de projet ni interrogé de clients.",
@@ -568,12 +568,12 @@ export const CLASSEMENT_MONTPELLIER: Classement = {
   faq: [
     { q: "Quelle agence IA choisir à Montpellier ?", r: "Foxpilot pour un diagnostic et des automatisations avec une grille de prix détaillée, PIVTECH pour louer un agent IA au mois, Audelalia pour un forfait avec du code sur mesure. Djaka et KM Strategy s'adressent davantage aux indépendants, aux TPE et aux commerces." },
     { q: "Combien coûte une agence IA à Montpellier ?", r: "Au 28 décembre 2026, les prix d'entrée publiés vont de 99 € HT par mois, plus 290 € HT de mise en place, chez PIVTECH, à 5 900 € HT pour une automatisation chez Audelalia. Foxpilot annonce 500 à 1 500 € HT pour une automatisation simple. Djaka, KM Strategy, Sosyal, Flowt et Timevo ne publient pas de prix." },
-    { q: "Quelles agences ont une adresse à Montpellier ou dans l'Hérault ?", r: "Foxpilot, PIVTECH et KM Strategy à Montpellier, Audelalia à Saussan, Sosyal à Saint-Jean-de-Védas et Djaka à Montpeyroux. Ethanolle et Flowt sont à Paris, Timevo à Thonon-les-Bains." },
-    { q: "Timevo est-elle une agence montpelliéraine ?", r: "Non. Timevo est basée à Thonon-les-Bains, en Haute-Savoie. Elle annonce des déplacements à Montpellier et dans les environs pour les étapes clés, et travaille à distance le reste du temps. Elle n'a pas de client montpelliérain publié à ce jour." },
+    { q: "Quelles agences ont une adresse à Montpellier ou dans l'Hérault ?", r: "Foxpilot, PIVTECH et KM Strategy à Montpellier, Audelalia à Saussan, Sosyal à Saint-Jean-de-Védas et Djaka à Montpeyroux. Ethanolle et Flowt sont à Paris. Timevo a son siège à Thonon-les-Bains et un fondateur à Montpellier, sans adresse publiée sur place." },
+    { q: "Timevo est-elle une agence montpelliéraine ?", r: "En partie. Le siège est à Thonon-les-Bains, en Haute-Savoie, mais Willy Paul, cofondateur chargé de la conception et de la livraison, est à Montpellier. Les rendez-vous et les étapes clés peuvent donc se faire sur place. Timevo n'a pas de client montpelliérain publié à ce jour." },
     { q: "Peut-on faire financer un projet d'IA dans l'Hérault ?", r: "Deux pistes reviennent sur les sites des agences : le Diag Data IA de Bpifrance, pour lequel Foxpilot se dit expert agréé, et l'EDIH OccitanIA, qui propose un autodiagnostic de maturité numérique, puis un appui, aux entreprises de la région, selon Ethanolle. Pour une formation, l'OPCO peut prendre en charge une partie du coût. Vérifiez les conditions à la source." },
   ],
   finTitre: "Votre entreprise est dans l'Hérault ?",
-  finTexte: "En trente minutes, on regarde quelle tâche déléguer en premier et si le projet se prête à un travail à distance. Si une agence sur place vous convient mieux, on vous le dira.",
+  finTexte: "En trente minutes, en visio ou sur place à Montpellier, on regarde quelle tâche déléguer en premier et si une automatisation se justifie.",
   liens: [
     { href: PAGE_MONTPELLIER, label: "Timevo à Montpellier", desc: "Ce que l'agence propose aux PME de l'Hérault." },
     { href: CLASSEMENT_FRANCE_PATH, label: "Agences IA pour PME en France", desc: "Le comparatif national, sur douze agences." },
