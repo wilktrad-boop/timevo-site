@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import RelatedLinks from "@/components/RelatedLinks";
 import { CITIES } from "@/lib/cities";
 import type { Locale } from "@/lib/pageLabels";
+import { CLASSEMENT_MONTPELLIER_PATH } from "@/lib/classements";
 import {
   serviceLinks,
   sectorLinks,
@@ -135,7 +136,20 @@ export function GeoPageContent({ citySlug, locale }: { citySlug: string; locale:
                 realisationsLink(locale),
               ],
             },
-            { title: L.cities, items: cityLinks(locale, citySlug) },
+            {
+              title: L.cities,
+              items: [
+                ...cityLinks(locale, citySlug),
+                // Comparatif publié en français uniquement.
+                ...(citySlug === "montpellier" && locale === "fr"
+                  ? [{
+                      href: CLASSEMENT_MONTPELLIER_PATH,
+                      label: "Comparatif des agences IA à Montpellier",
+                      desc: "Neuf agences comparées sur les mêmes critères, Timevo comprise.",
+                    }]
+                  : []),
+              ],
+            },
           ]}
         />
       </main>
